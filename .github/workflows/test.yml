@@ -19,6 +19,10 @@ jobs:
           # on that floor. The 0.87 row runs on this package's floor; npm only warns.
           - pi: "1.0.0"
             node: "22.19.0"
+          # Newest pi, pinned so a later release cannot change what this row
+          # tests. Bump the pin when the package is checked against a new pi.
+          - pi: "1.8.0"
+            node: "22.19.0"
     steps:
       - uses: actions/checkout@v4
 

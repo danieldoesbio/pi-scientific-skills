@@ -1579,6 +1579,8 @@ scrubbed transcripts are beside them in `testing/transcripts/<version>/`.
 - The other 133 have not been exercised here; they ship as upstream ships them.
 - **1.8.2 (0):** no skill batch, no live `sci_find` run, and no model batch at release. Housekeeping only: the `license` field, the license notes for `what-if-oracle` in the README and here, the pi peer floor (`>=0.87.0`, no ceiling), and the version bump. No skill text or extension behavior changed (one comment in `extensions/catalog.ts` now describes the floor). The offline gates ran on pi 0.87.0 and 1.0.0: `npm test` and `npm run typecheck`.
 
+- **1.8.3 (0):** no skill batch, no live `sci_find` run, and no model batch at release. Extension-only, and no runtime code changed. The `typebox` peer went from `*` to `^1.3.27`, the version pi 0.87, 1.0, 1.2 and 1.8 all bundle, and CI gained a pi 1.8.0 row. Checked against the newest pi on arrival: the 1.2.0 to 1.8.0 changelog and declarations were read, and none of the extension API changes needed a code change here, since the runtime suites that load the extension in pi's own session pass on each version. The offline gates passed on pi 0.87.0, 1.0.0 and 1.8.0: `npm test` (466 checks each) and `npm run typecheck`. The typecheck needs pi installed globally or pinned through `PI_DIST` to a copy whose own `node_modules/@types/node` exists; an unpinned local install fails with TS2688.
+
 ### What pi does and does not enforce
 
 - `allowed-tools` in a skill's frontmatter is inert in pi: there is no
