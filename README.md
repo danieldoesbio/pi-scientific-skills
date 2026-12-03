@@ -134,6 +134,13 @@ you decline, escape, or ignore it. On an upgrade it tells you once what
 changed and leaves your selection exactly as it was — your `settings.json` is
 not touched by an upgrade you didn't ask for.
 
+### What 1.8.3 changed
+
+- The `typebox` peer dependency is now `^1.3.27`, the version every pi from 0.87 to 1.8 bundles, in place of `*`. Pi supplies TypeBox to extensions, so this only states the range the extension was checked against.
+- CI runs the offline suites and the typecheck on pi 1.8.0 as well as the 0.87.0 floor and 1.0.0.
+
+No skill text or runtime behavior changed.
+
 ### What 1.8.2 changed
 
 - The package's `license` field now reads `MIT AND CC-BY-NC-SA-4.0`, because `what-if-oracle` carries its own CC BY-NC-SA 4.0 terms. This note used to say `LICENSE.md` governs every bundled skill, which did not match that skill.

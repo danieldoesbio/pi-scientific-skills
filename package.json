@@ -1,6 +1,6 @@
 {
   "name": "pi-scientific-skills",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "upstreamVersion": "v2.72.0",
   "upstreamCommit": "526ebce143bc326f44471554e33d66a19c840360",
   "licenseSha256": "09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1",
@@ -64,7 +64,7 @@
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=0.87.0",
-    "typebox": "*"
+    "typebox": "^1.3.27"
   },
   "scripts": {
     "test": "npm run validate && npm run test:search && npm run test:extension && npm run test:filter && npm run test:skill-expand && npm run test:frontmatter && npm run test:live-lib && npm run test:pi-runtime",
