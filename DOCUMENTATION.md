@@ -1178,6 +1178,40 @@ set (a skill that runs only on local state the sandbox cannot supply) loads
 but never runs. Each run names it at the start, and `--only` refuses it.
 `testing/README.md` records the criterion and each case.
 
+## Per-request skill hints (unreleased, `extensions/hint.ts`)
+
+**What it does.** On each user prompt, `before_agent_start` runs the same BM25F
+search `sci_find` uses and, when it finds a match, appends to that turn's system
+prompt the top three matching skills (name, a short description, the SKILL.md
+path) with a request to read one before writing code. The text is per turn: it
+is not stored in the session.
+
+**Why.** In the BixBench Phase 2 run the skills arm opened no skill in 40 runs.
+In the pilot, search mode opened a skill in 0 of 10 questions, naming the top three
+in the prompt opened one in 5 of 10, and a pre-loaded skill was never read
+(figures from the benchmark notes kept outside this repo).
+
+**The gate.** `sci_find`'s no-match rule was tuned on short queries. A full task
+description passes its absolute floor almost every time: on the 205 BixBench rows in
+`bixbench-skill-labels.json` it hinted 194 rows, including 19 of 22 rows labelled
+negative. So a request of more than 12 words must also have a top score of at least
+4 and a lead of at least 0.5 over the second skill (`HINT_GATE`). On those rows the gated hint
+names the wanted skill for 64 of the 96 positive rows (78 before the gate was
+added), hints 122 rows in all, and still hints 8 of the 22 negatives. The thresholds were chosen on those rows and are provisional until a
+held-out set is scored. Requests of 12 words or fewer keep `sci_find`'s rule
+unchanged, since the gate loses the short positives ("fit a survival model" scores
+3.9).
+
+**Switches.** `PI_SCI_HINT=off` disables it. The hook is skipped when the read tool
+is not active, and it never fires for a run a custom message opens.
+
+**What it does not show.** The offline suite (`scripts/test-prompt-hint.mjs`, also in
+`npm test`) checks the ranking, the gate, the text and the hook against pi's
+declarations and a fake pi. A real pi session confirmed that a matching request
+reaches the system prompt and an unrelated one does not. Whether a model then opens
+the skill, and whether that changes answers, is not measured here: it needs live
+runs, which were not started.
+
 ## Port process (how a new upstream version lands)
 
 1. `npm run sync:upstream` — fetches the latest upstream archive and replaces
