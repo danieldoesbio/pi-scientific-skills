@@ -41,6 +41,7 @@ import {
 } from "./catalog";
 import { dispatch, hasSkillsFilter } from "./commands";
 import { PACKAGE_NAME, PACKAGE_VERSION } from "./package-info";
+import { hintBlock, hintsEnabled } from "./hint";
 import { describeError, report, settingsPath } from "./paths";
 import { BASELINE_TOKEN_COST, TOTAL_SKILL_COUNT } from "./profiles";
 import { FIRST_SEARCH_LIMIT, LATER_SEARCH_LIMIT } from "./search";
@@ -535,6 +536,25 @@ export default function (pi: ExtensionAPI): void {
         // the original bug. Let pi behave as it does today instead.
         return passThrough;
       }
+    });
+  }
+
+  // Per-request hints (hint.ts): when the request matches a skill by the same
+  // BM25F rule sci_find uses, the system prompt for this turn names the top
+  // matches and asks the model to read one. Appended for this turn only, so
+  // nothing is written to the session. Skipped when the read tool is off, since
+  // the hint asks for it, and when PI_SCI_HINT=off.
+  if (SKILLS_DIR) {
+    pi.on("before_agent_start", async (event) => {
+      if (!hintsEnabled()) return undefined;
+      const selected = event.systemPromptOptions?.selectedTools;
+      if (selected !== undefined && !selected.includes("read")) return undefined;
+      // A run that a custom message opens has no user prompt to match, so only
+      // user prompts are hinted. The "prompt" check narrows pi 1.x's union.
+      if (!("prompt" in event) || typeof event.prompt !== "string") return undefined;
+      const block = hintBlock(event.prompt);
+      if (block === undefined) return undefined;
+      return { systemPrompt: event.systemPrompt + block };
     });
   }
 
